@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@fortinero/ui/theme.css";
+/* Tailwind solo escanea esta app: se le indica también el código del sistema de diseño. */
+@source "../../../packages/ui/src";

@@ -1,0 +1,90 @@
+/*
+ * Tokens de Hospital Fortinero para Tailwind CSS v4.
+ *
+ * Uso en cada app (el orden importa):
+ *
+ *   @import "tailwindcss";
+ *   @import "@fortinero/ui/theme.css";
+ *   @source "../../../packages/ui/src";
+ *
+ * Los valores salen de las páginas «Color y contraste» y «Tipografía y medidas»
+ * del lienzo de diseño. Regla de contraste: nunca texto blanco sobre `accent`
+ * ni sobre `accent-strong`; el texto sobre el acento es siempre `on-accent`.
+ */
+
+@theme {
+  /* Tipografía */
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+
+  /* Texto y superficies */
+  --color-ink-900: #12263f;
+  --color-ink-700: #33485f;
+  --color-ink-500: #566a80;
+  --color-ground: #f4f9fe;
+  --color-surface: #ffffff;
+  --color-line: #e1ecf6;
+  --color-border: #bfddf6;
+
+  /* Azules */
+  --color-blue-50: #eaf5fe;
+  --color-blue-100: #e6f3fe;
+  --color-blue-200: #cfe7fb;
+  --color-blue-300: #9ccbf2;
+  --color-accent: #6db3ee;
+  --color-accent-strong: #2a7cc7;
+  --color-link: #1f6db5;
+  --color-on-accent: #0a2540;
+
+  /* Estados: fondo, texto y borde */
+  --color-info-bg: #e6f3fe;
+  --color-info-fg: #1f5c99;
+  --color-info-line: #bfddf6;
+  --color-present-bg: #cfe7fb;
+  --color-present-fg: #0a2540;
+  --color-present-line: #9ccbf2;
+  --color-success-bg: #e3f6ee;
+  --color-success-fg: #14573c;
+  --color-success-line: #bfe5d3;
+  --color-warning-bg: #fff1dc;
+  --color-warning-fg: #6b3f00;
+  --color-warning-line: #f0d3a0;
+  --color-neutral-bg: #eef2f6;
+  --color-neutral-fg: #3e5064;
+  --color-neutral-line: #b7c4d2;
+  --color-danger-bg: #fde8e8;
+  --color-danger-fg: #8f2323;
+  --color-danger-line: #f2b8b8;
+
+  /* Elementos deshabilitados */
+  --color-disabled-bg: #f1f5f9;
+  --color-disabled-fg: #5f7186;
+
+  /* Radios */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+/*
+ * Densidad. El portal usa la cómoda (por defecto); la consola declara
+ * `<html data-density="compact">`.
+ */
+:root {
+  --control-md: 48px;
+  --card-padding: 24px;
+}
+
+[data-density="compact"] {
+  --control-md: 44px;
+  --card-padding: 20px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+  }
+}

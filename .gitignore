@@ -1,0 +1,13 @@
+node_modules
+dist
+.turbo
+coverage
+.check-out.css
+*.tsbuildinfo
+
+# Entorno local: nunca se versiona. Copiá .env.example a .env.
+.env
+.env.*
+!.env.example
+
+.DS_Store

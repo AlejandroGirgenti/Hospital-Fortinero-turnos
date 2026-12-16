@@ -1,0 +1,2 @@
+pnpm build:contracts
+pnpm exec lint-staged

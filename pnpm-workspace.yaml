@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10 no ejecuta scripts de instalación salvo los de esta lista.
+onlyBuiltDependencies:
+  - "@nestjs/core"
+  - "@swc/core"
+  - esbuild
+  - unrs-resolver
+
+# Dependencias cuyos scripts de instalación NO se ejecutan (no hacen falta).
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@scarf/scarf"

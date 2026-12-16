@@ -1,0 +1,38 @@
+{
+  "name": "@fortinero/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST del Hospital Fortinero (NestJS).",
+  "scripts": {
+    "build": "nest build",
+    "dev": "dotenv -e ../../.env -o -- nest start --watch",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fortinero/schemas": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "helmet": "^8.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@fortinero/config": "workspace:*",
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@swc/core": "^1.10.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.0",
+    "dotenv-cli": "^8.0.0",
+    "supertest": "^7.0.0",
+    "typescript": "~5.9.0",
+    "unplugin-swc": "^1.5.0",
+    "vitest": "^3.0.0"
+  }
+}

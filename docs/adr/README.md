@@ -1,0 +1,11 @@
+# Registro de decisiones de arquitectura (ADR)
+
+Cada decisión importante se documenta en un archivo numerado: contexto, decisión y consecuencias.
+Si una decisión cambia, no se edita: se agrega un ADR nuevo que la reemplaza.
+
+| N.º                                              | Decisión                                                       | Estado   |
+| ------------------------------------------------ | -------------------------------------------------------------- | -------- |
+| [0001](0001-monorepo-y-dos-aplicaciones.md)      | Monorepo con dos aplicaciones web y una API                    | Aceptada |
+| [0002](0002-estado-de-servidor-y-de-interfaz.md) | Estado de servidor con TanStack Query, de interfaz con Zustand | Aceptada |
+| [0003](0003-reglas-de-negocio-compartidas.md)    | Reglas de negocio compartidas en `packages/schemas`            | Aceptada |
+| [0004](0004-tokens-de-diseno-en-tailwind.md)     | Tokens de diseño como única fuente, en Tailwind v4             | Aceptada |
