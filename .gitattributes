@@ -1,0 +1,3 @@
+# Todo el texto usa saltos de línea LF, en cualquier sistema operativo.
+# Prettier y .editorconfig lo exigen.
+* text=auto eol=lf
