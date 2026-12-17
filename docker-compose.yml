@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-fortinero}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fortinero_dev}
-      POSTGRES_DB: ${POSTGRES_DB:-fortinero}
+      POSTGRES_DB: ${POSTGRES_DB:-turnos}
     ports:
       - "5432:5432"
     volumes:
@@ -41,8 +41,11 @@ services:
       NODE_ENV: production
       PORT: "3000"
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:5174}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-fortinero}:${POSTGRES_PASSWORD:-fortinero_dev}@postgres:5432/${POSTGRES_DB:-fortinero}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fortinero}:${POSTGRES_PASSWORD:-fortinero_dev}@postgres:5432/${POSTGRES_DB:-turnos}
       REDIS_URL: redis://redis:6379
+      # Con NODE_ENV=production la API exige un secreto propio (no uno que empiece con "dev-").
+      # Sin valor, la API no arranca y lo dice en el log.
+      JWT_SECRET: ${JWT_SECRET:-}
     ports:
       - "3000:3000"
     depends_on:

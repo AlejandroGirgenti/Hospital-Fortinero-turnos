@@ -3,6 +3,7 @@ import {
   PATIENT_CANCELLATION_WINDOW_HOURS,
   ROLES,
   bookAppointmentSchema,
+  canUseApp,
   can,
   canPatientCancel,
   loginSchema,
@@ -86,11 +87,28 @@ describe("permisos por rol", () => {
   });
 });
 
+describe("acceso por aplicación", () => {
+  it("el portal es solo para pacientes", () => {
+    expect(ROLES.filter((role) => canUseApp(role, "portal"))).toEqual(["patient"]);
+  });
+
+  it("la consola es solo para el personal", () => {
+    expect(ROLES.filter((role) => canUseApp(role, "console"))).toEqual([
+      "practitioner",
+      "receptionist",
+      "admin",
+    ]);
+  });
+});
+
 describe("esquemas de solicitudes", () => {
   it("valida un inicio de sesión", () => {
-    expect(loginSchema.safeParse({ email: "ana@example.com", password: "x" }).success).toBe(true);
-    expect(loginSchema.safeParse({ email: "no-es-correo", password: "x" }).success).toBe(false);
-    expect(loginSchema.safeParse({ email: "ana@example.com", password: "" }).success).toBe(false);
+    const ok = { email: "ana@example.com", password: "x", app: "portal" };
+    expect(loginSchema.safeParse(ok).success).toBe(true);
+    expect(loginSchema.safeParse({ ...ok, email: "no-es-correo" }).success).toBe(false);
+    expect(loginSchema.safeParse({ ...ok, password: "" }).success).toBe(false);
+    expect(loginSchema.safeParse({ ...ok, app: "otra" }).success).toBe(false);
+    expect(loginSchema.safeParse({ email: ok.email, password: "x" }).success).toBe(false);
   });
 
   it("valida una reserva", () => {

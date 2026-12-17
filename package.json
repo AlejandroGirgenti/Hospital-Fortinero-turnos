@@ -13,7 +13,6 @@
     "build": "turbo run build",
     "build:contracts": "turbo run build --filter=@fortinero/schemas",
     "lint": "pnpm build:contracts && eslint .",
-    "postinstall": "pnpm build:contracts",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test css:check",
     "format": "prettier --write .",
@@ -21,7 +20,11 @@
     "check": "pnpm format:check && pnpm build && pnpm lint && pnpm typecheck && pnpm test",
     "infra:up": "docker compose up -d postgres redis",
     "infra:down": "docker compose down",
-    "prepare": "husky"
+    "db:migrate": "pnpm --filter @fortinero/api db:migrate",
+    "db:seed": "pnpm --filter @fortinero/api db:seed",
+    "db:generate": "pnpm --filter @fortinero/api db:generate",
+    "prepare": "husky",
+    "postinstall": "pnpm build:contracts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs}": [
