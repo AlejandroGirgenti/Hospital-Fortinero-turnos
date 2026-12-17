@@ -19,6 +19,23 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Las pruebas de la API corren contra un PostgreSQL real.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: fortinero
+          POSTGRES_PASSWORD: fortinero_ci
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fortinero"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://fortinero:fortinero_ci@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v4
 

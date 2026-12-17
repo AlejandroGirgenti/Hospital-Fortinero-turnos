@@ -7,7 +7,7 @@ import { loadEnv } from "./config/env";
 
 async function bootstrap(): Promise<void> {
   const env = loadEnv(process.env);
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule.forRoot(env));
   configureApp(app, env);
   await app.listen(env.PORT);
   Logger.log(`API escuchando en el puerto ${env.PORT}`, "Bootstrap");

@@ -1,18 +1,17 @@
 import type { Server } from "node:http";
 import type { INestApplication } from "@nestjs/common";
-import { Test } from "@nestjs/testing";
 import { PATIENT_CANCELLATION_WINDOW_HOURS, policiesSchema } from "@fortinero/schemas";
 import request from "supertest";
 import { afterEach, describe, expect, it } from "vitest";
-import { AppModule } from "./app.module";
-import { configureApp } from "./configure-app";
+import { createTestApp } from "./test/test-app";
 
 async function createApp(nodeEnv: "development" | "production" = "development") {
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  const app = moduleRef.createNestApplication();
-  configureApp(app, { NODE_ENV: nodeEnv, CORS_ORIGINS: ["http://localhost:5173"] });
-  await app.init();
-  return app;
+  return createTestApp({
+    env:
+      nodeEnv === "production"
+        ? { NODE_ENV: "production", JWT_SECRET: "x".repeat(48) }
+        : { NODE_ENV: "development" },
+  });
 }
 
 describe("API", () => {

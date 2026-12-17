@@ -13,6 +13,8 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /out/node_modules ./node_modules
 COPY --from=build /out/dist ./dist
+# Migraciones SQL: se aplican con `node dist/database/migrate-cli.js`.
+COPY --from=build /out/drizzle ./drizzle
 COPY --from=build /out/package.json ./package.json
 # Corre sin privilegios de administrador.
 USER node
