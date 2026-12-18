@@ -1,3 +1,4 @@
+import path from "node:path";
 import { Client } from "pg";
 import { runMigrations } from "../database/migrations";
 
@@ -18,6 +19,13 @@ export default async function setup({
 }: {
   provide: (key: "testDatabaseUrl", value: string) => void;
 }) {
+  // Lee el .env de la raíz del repo, si existe, sin pisar variables que ya estén definidas.
+  try {
+    process.loadEnvFile(path.resolve(__dirname, "../../../../.env"));
+  } catch {
+    // Sin .env: se usa solo lo que haya en el entorno.
+  }
+
   const adminUrl = process.env.TEST_DATABASE_URL;
   if (!adminUrl) {
     if (process.env.CI) {
@@ -34,7 +42,15 @@ export default async function setup({
 
   const name = `fortinero_test_${process.pid}_${Date.now()}`;
   const admin = new Client({ connectionString: adminUrl });
-  await admin.connect();
+  try {
+    await admin.connect();
+  } catch (error) {
+    throw new Error(
+      "No se pudo conectar a TEST_DATABASE_URL. Levantá PostgreSQL (pnpm infra:up) o " +
+        "comentá esa variable en .env para omitir las pruebas con base de datos.\n" +
+        `Detalle: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
   await admin.query(`CREATE DATABASE ${name}`);
 
   const url = new URL(adminUrl);

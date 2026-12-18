@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   PATIENT_CANCELLATION_WINDOW_HOURS,
   ROLES,
+  APPOINTMENT_ERROR_CODES,
+  BOOKING_HORIZON_DAYS,
   bookAppointmentSchema,
+  canReschedule,
+  isWithinBookingWindow,
+  rescheduleAppointmentSchema,
+  slotsQuerySchema,
   canUseApp,
   can,
   canPatientCancel,
@@ -112,13 +118,73 @@ describe("esquemas de solicitudes", () => {
   });
 
   it("valida una reserva", () => {
-    const slotId = "3f2b8c1e-6d4a-4b7e-9a10-2c5d7e8f9a01";
-    expect(bookAppointmentSchema.safeParse({ slotId }).success).toBe(true);
-    expect(bookAppointmentSchema.safeParse({ slotId: "123" }).success).toBe(false);
+    const practitionerId = "3f2b8c1e-6d4a-4b7e-9a10-2c5d7e8f9a01";
+    const startsAt = "2026-12-21T12:00:00.000Z";
+    expect(bookAppointmentSchema.safeParse({ practitionerId, startsAt }).success).toBe(true);
+    expect(
+      bookAppointmentSchema.safeParse({ practitionerId, startsAt: "2026-12-21T09:00:00-03:00" })
+        .success,
+    ).toBe(true);
+    expect(bookAppointmentSchema.safeParse({ practitionerId: "123", startsAt }).success).toBe(
+      false,
+    );
+    expect(bookAppointmentSchema.safeParse({ practitionerId, startsAt: "mañana" }).success).toBe(
+      false,
+    );
+    expect(
+      bookAppointmentSchema.safeParse({ practitionerId, startsAt, reason: "x".repeat(501) })
+        .success,
+    ).toBe(false);
+  });
+
+  it("valida una reprogramación", () => {
+    const startsAt = "2026-12-21T12:00:00.000Z";
+    expect(rescheduleAppointmentSchema.safeParse({ startsAt, expectedVersion: 1 }).success).toBe(
+      true,
+    );
+    expect(rescheduleAppointmentSchema.safeParse({ startsAt, expectedVersion: 0 }).success).toBe(
+      false,
+    );
+    expect(rescheduleAppointmentSchema.safeParse({ startsAt }).success).toBe(false);
+  });
+
+  it("valida las fechas de la consulta de horarios", () => {
+    expect(slotsQuerySchema.safeParse({}).success).toBe(true);
+    expect(slotsQuerySchema.safeParse({ from: "2026-12-21", to: "2026-12-28" }).success).toBe(true);
+    expect(slotsQuerySchema.safeParse({ from: "21/12/2026" }).success).toBe(false);
   });
 
   it("valida las políticas", () => {
     expect(policiesSchema.safeParse({ patientCancellationWindowHours: 24 }).success).toBe(true);
     expect(policiesSchema.safeParse({ patientCancellationWindowHours: 0 }).success).toBe(false);
+  });
+});
+
+describe("ventana de reserva", () => {
+  const day = 24 * HOUR;
+
+  it("no se puede reservar en el pasado ni en este mismo instante", () => {
+    expect(isWithinBookingWindow(at(-HOUR), now)).toBe(false);
+    expect(isWithinBookingWindow(at(0), now)).toBe(false);
+    expect(isWithinBookingWindow(at(1), now)).toBe(true);
+  });
+
+  it("el horizonte de 60 días es inclusivo", () => {
+    expect(BOOKING_HORIZON_DAYS).toBe(60);
+    expect(isWithinBookingWindow(at(60 * day), now)).toBe(true);
+    expect(isWithinBookingWindow(at(60 * day + 1), now)).toBe(false);
+  });
+});
+
+describe("reprogramación", () => {
+  it("solo se reprograma un turno confirmado", () => {
+    expect(canReschedule("confirmed")).toBe(true);
+    for (const status of ["present", "attended", "absent", "cancelled"] as const) {
+      expect(canReschedule(status)).toBe(false);
+    }
+  });
+
+  it("los códigos de error no se repiten", () => {
+    expect(new Set(APPOINTMENT_ERROR_CODES).size).toBe(APPOINTMENT_ERROR_CODES.length);
   });
 });

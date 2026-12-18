@@ -10,6 +10,7 @@ import type { Role } from "./roles";
  */
 export const PERMISSIONS = {
   "appointment:book": ["patient", "receptionist"],
+  "appointment:view-own": ["patient"],
   "appointment:cancel": ["patient", "receptionist"],
   "appointment:reschedule": ["receptionist"],
   "appointment:mark-status": ["practitioner", "receptionist"],

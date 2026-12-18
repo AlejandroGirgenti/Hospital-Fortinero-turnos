@@ -28,13 +28,6 @@ export const authResponseSchema = z.object({ user: sessionUserSchema });
 
 export type AuthResponse = z.infer<typeof authResponseSchema>;
 
-export const bookAppointmentSchema = z.object({
-  slotId: z.uuid(),
-  reason: z.string().trim().max(500).optional(),
-});
-
-export type BookAppointmentRequest = z.infer<typeof bookAppointmentSchema>;
-
 /** Políticas que la API expone para que la interfaz no duplique constantes. */
 export const policiesSchema = z.object({
   patientCancellationWindowHours: z.number().int().positive(),
