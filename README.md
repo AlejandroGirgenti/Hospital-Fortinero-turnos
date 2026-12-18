@@ -60,6 +60,21 @@ curl -i -c cookies.txt -H "Content-Type: application/json" \
 curl -b cookies.txt http://localhost:3000/api/v1/auth/me
 ```
 
+### Endpoints de turnos
+
+Documentación completa y probable en <http://localhost:3000/docs>. Todo va bajo `/api/v1`.
+
+| Método y ruta                            | Quién               | Qué hace                                    |
+| ---------------------------------------- | ------------------- | ------------------------------------------- |
+| `GET /specialties`, `GET /practitioners` | público             | Catálogo                                    |
+| `GET /practitioners/:id/slots`           | paciente, recepción | Horarios libres (`?from=AAAA-MM-DD&to=...`) |
+| `POST /appointments`                     | paciente, recepción | Reservar (`409` si el horario se ocupó)     |
+| `GET /appointments/mine`                 | paciente            | Mis turnos                                  |
+| `POST /appointments/:id/cancel`          | paciente, recepción | Cancelar (paciente: hasta 24 h antes)       |
+| `POST /appointments/:id/reschedule`      | **solo recepción**  | Reprogramar, con control de versión         |
+
+Los errores de reglas incluyen un `code` estable (`slot-taken`, `too-late`, `stale-version`...). Ver ADR 0007.
+
 ## Comandos
 
 | Comando          | Qué hace                                                         |
@@ -111,7 +126,7 @@ y la eliminan al terminar. Para activarlas definí `TEST_DATABASE_URL` (ver `.en
 ### Lo que todavía no existe (a propósito)
 
 - Pantallas de inicio de sesión en el portal y la consola (la API ya tiene login, renovación y roles).
-- Endpoints de horarios, reserva y cancelación (la regla de 24 h ya existe en `schemas`; falta aplicarla en la API).
+- `Idempotency-Key` en la reserva y excepciones de agenda (feriados, licencias).
 - 2FA en la consola.
 - Cliente de la API generado desde OpenAPI.
 - Dockerfiles de las apps web (la API sí tiene el suyo).
