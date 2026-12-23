@@ -7,6 +7,8 @@ export { DayButton } from "./DayButton";
 export type { DayButtonProps } from "./DayButton";
 export { SlotButton } from "./SlotButton";
 export type { SlotButtonProps } from "./SlotButton";
+export { SelectField } from "./SelectField";
+export type { SelectFieldProps } from "./SelectField";
 export { STATUS_LABELS, StatusBadge } from "./StatusBadge";
 export type { AppointmentStatus, StatusBadgeProps } from "./StatusBadge";
 export { TextField } from "./TextField";
