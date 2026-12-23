@@ -9,6 +9,30 @@ import tseslint from "typescript-eslint";
 const webApps = "apps/{portal,console}/src";
 const TS_FILES = ["**/*.{ts,tsx,mts,cts}"];
 
+/**
+ * Quién puede importar a quién dentro de cada app web. Los ayudantes de prueba (`src/test`)
+ * solo los pueden usar los archivos `*.test.*`: el código de producción nunca los importa.
+ */
+function elementTypes(extraAllowedFromProduction = []) {
+  return {
+    default: "disallow",
+    rules: [
+      { from: "entry", allow: ["app"] },
+      { from: "app", allow: ["app", "feature", "shared", ...extraAllowedFromProduction] },
+      {
+        from: "feature",
+        allow: [
+          ["feature", { featureName: "${from.featureName}" }],
+          "shared",
+          ...extraAllowedFromProduction,
+        ],
+      },
+      { from: "shared", allow: ["shared", ...extraAllowedFromProduction] },
+      { from: "test", allow: ["app", "feature", "shared"] },
+    ],
+  };
+}
+
 export default tseslint.config(
   {
     ignores: [
@@ -87,22 +111,7 @@ export default tseslint.config(
       ],
     },
     rules: {
-      "boundaries/element-types": [
-        "error",
-        {
-          default: "disallow",
-          rules: [
-            { from: "entry", allow: ["app"] },
-            { from: "app", allow: ["app", "feature", "shared"] },
-            {
-              from: "feature",
-              allow: [["feature", { featureName: "${from.featureName}" }], "shared"],
-            },
-            { from: "shared", allow: ["shared"] },
-            { from: "test", allow: ["app", "feature", "shared"] },
-          ],
-        },
-      ],
+      "boundaries/element-types": ["error", elementTypes()],
       "boundaries/entry-point": [
         "error",
         {
@@ -114,6 +123,12 @@ export default tseslint.config(
         },
       ],
     },
+  },
+
+  // Los archivos de prueba pueden usar los ayudantes de `src/test`.
+  {
+    files: [`${webApps}/**/*.test.{ts,tsx}`],
+    rules: { "boundaries/element-types": ["error", elementTypes(["test"])] },
   },
 
   prettier,

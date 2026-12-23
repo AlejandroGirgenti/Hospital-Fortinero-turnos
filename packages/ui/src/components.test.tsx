@@ -6,6 +6,7 @@ import {
   buttonClasses,
   Callout,
   DayButton,
+  SelectField,
   SlotButton,
   STATUS_LABELS,
   StatusBadge,
@@ -142,5 +143,31 @@ describe("Callout", () => {
   it("el aviso informativo es una nota", () => {
     render(<Callout>Podés cancelar hasta 24 h antes.</Callout>);
     expect(screen.getByRole("note")).toBeInTheDocument();
+  });
+});
+
+describe("SelectField", () => {
+  it("asocia la etiqueta con la lista y permite elegir una opción", async () => {
+    const user = userEvent.setup();
+    render(
+      <SelectField label="Especialidad" defaultValue="">
+        <option value="">Elegí una</option>
+        <option value="c">Cardiología</option>
+      </SelectField>,
+    );
+    const select = screen.getByLabelText("Especialidad");
+    await user.selectOptions(select, "Cardiología");
+    expect(select).toHaveValue("c");
+  });
+
+  it("vincula la ayuda y el error con la lista", () => {
+    render(
+      <SelectField label="Profesional" helper="Primero elegí la especialidad." error="Elegí uno.">
+        <option value="">-</option>
+      </SelectField>,
+    );
+    const select = screen.getByLabelText("Profesional");
+    expect(select).toHaveAttribute("aria-invalid", "true");
+    expect(select).toHaveAccessibleDescription("Primero elegí la especialidad. Elegí uno.");
   });
 });

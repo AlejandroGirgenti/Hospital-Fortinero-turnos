@@ -114,22 +114,23 @@ y la eliminan al terminar. Para activarlas definí `TEST_DATABASE_URL` (ver `.en
 
 ## Estado y hoja de ruta
 
-| Fase | Contenido                                             | Estado                                                                                                                      |
-| ---- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 0    | Fundaciones: monorepo, calidad, CI, sistema de diseño | **Hecha**                                                                                                                   |
-| 1    | Núcleo de turnos y portal                             | **En curso**: modelo de datos y autenticación hechos; faltan horarios, reserva y cancelación en la API y conectar el portal |
-| 2    | Consola: agendas, recepción, reprogramación           | Pendiente                                                                                                                   |
-| 3    | Administración y endurecimiento (2FA, auditoría)      | Pendiente                                                                                                                   |
-| 4    | Tiempo real y notificaciones                          | Pendiente                                                                                                                   |
-| 5    | Pulido y demo pública                                 | Pendiente                                                                                                                   |
+| Fase | Contenido                                             | Estado                                                                                                     |
+| ---- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 0    | Fundaciones: monorepo, calidad, CI, sistema de diseño | **Hecha**                                                                                                  |
+| 1    | Núcleo de turnos y portal                             | **Hecha**: modelo de datos, autenticación, API de turnos y portal conectado (login, reserva y cancelación) |
+| 2    | Consola: agendas, recepción, reprogramación           | Pendiente                                                                                                  |
+| 3    | Administración y endurecimiento (2FA, auditoría)      | Pendiente                                                                                                  |
+| 4    | Tiempo real y notificaciones                          | Pendiente                                                                                                  |
+| 5    | Pulido y demo pública                                 | Pendiente                                                                                                  |
 
 ### Lo que todavía no existe (a propósito)
 
-- Pantallas de inicio de sesión en el portal y la consola (la API ya tiene login, renovación y roles).
+- Pantalla de inicio de sesión en la consola (el portal ya tiene la suya; la API ya admite a ambas).
+- Recuperación de contraseña y registro de pacientes desde el portal (hoy las cuentas las crea el seed).
+- Elegir más de 14 días en la reserva (la API admite hasta 60).
 - `Idempotency-Key` en la reserva y excepciones de agenda (feriados, licencias).
 - 2FA en la consola.
 - Cliente de la API generado desde OpenAPI.
 - Dockerfiles de las apps web (la API sí tiene el suyo).
-- Las pantallas siguen usando datos ficticios en memoria hasta conectar la API de turnos.
 
 Las decisiones de arquitectura están en [`docs/adr`](docs/adr/README.md).

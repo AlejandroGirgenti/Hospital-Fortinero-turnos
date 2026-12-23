@@ -12,3 +12,4 @@ Si una decisión cambia, no se edita: se agrega un ADR nuevo que la reemplaza.
 | [0005](0005-modelo-de-datos-con-drizzle.md)      | Modelo de datos con Drizzle y restricciones en PostgreSQL      | Aceptada |
 | [0006](0006-autenticacion-y-sesiones.md)         | Autenticación y sesiones                                       | Aceptada |
 | [0007](0007-reglas-de-reserva-de-turnos.md)      | Reglas de reserva, cancelación y reprogramación                | Aceptada |
+| [0008](0008-portal-conectado-a-la-api.md)        | Portal: sesión por cookies, renovación y datos de servidor     | Aceptada |

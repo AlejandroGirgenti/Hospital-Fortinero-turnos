@@ -1,5 +1,6 @@
-import { buttonClasses } from "@fortinero/ui";
+import { Button, buttonClasses } from "@fortinero/ui";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { useLogout, useSession } from "../../features/auth";
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
   [
@@ -8,6 +9,10 @@ const navLink = ({ isActive }: { isActive: boolean }) =>
   ].join(" ");
 
 export function PortalLayout() {
+  const session = useSession();
+  const logout = useLogout();
+  const user = session.data;
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -32,6 +37,20 @@ export function PortalLayout() {
               Reservar turno
             </Link>
           </nav>
+          <div className="flex items-center gap-3 text-[14px]">
+            {user ? (
+              <>
+                <span className="text-ink-700">{user.fullName}</span>
+                <Button variant="quiet" size="sm" onClick={() => logout.mutate()}>
+                  Salir
+                </Button>
+              </>
+            ) : session.isPending ? null : (
+              <Link to="/ingresar" className={buttonClasses({ variant: "secondary", size: "sm" })}>
+                Ingresar
+              </Link>
+            )}
+          </div>
         </div>
       </header>
       <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-5 py-8">

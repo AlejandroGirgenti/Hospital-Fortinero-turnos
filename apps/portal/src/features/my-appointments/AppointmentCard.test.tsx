@@ -2,18 +2,16 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { AppointmentCard } from "./AppointmentCard";
-import type { DemoAppointment } from "./fixtures";
+import { appointmentView } from "../../test/fixtures";
 
 const HOUR = 60 * 60 * 1000;
 const now = new Date("2026-12-15T12:00:00.000Z");
 
-const appointment = (hoursAhead: number): DemoAppointment => ({
-  id: "t1",
-  specialty: "Cardiología",
-  practitioner: "Dra. Lucía Ferreyra",
-  startsAt: new Date(now.getTime() + hoursAhead * HOUR),
-  status: "confirmed",
-});
+const appointment = (hoursAhead: number) =>
+  appointmentView({
+    id: "t1",
+    startsAt: new Date(now.getTime() + hoursAhead * HOUR).toISOString(),
+  });
 
 function renderCard(hoursAhead: number, onCancel = vi.fn()) {
   render(
@@ -62,6 +60,26 @@ describe("AppointmentCard", () => {
   it("con exactamente 24 h todavía permite cancelar", () => {
     renderCard(24);
     expect(screen.getByRole("button", { name: "Cancelar turno" })).toBeEnabled();
+  });
+
+  it("muestra especialidad, profesional y estado", () => {
+    renderCard(72);
+    expect(screen.getByText("Cardiología")).toBeInTheDocument();
+    expect(screen.getByText("Dra. Lucía Ferreyra")).toBeInTheDocument();
+    expect(screen.getByText("Confirmado")).toBeInTheDocument();
+  });
+
+  it("mientras se cancela, bloquea el botón para no repetir el pedido", () => {
+    render(
+      <AppointmentCard
+        appointment={appointment(72)}
+        now={now}
+        windowHours={24}
+        onCancel={vi.fn()}
+        cancelling
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Cancelando…" })).toBeDisabled();
   });
 
   it("un turno ya cancelado no muestra acciones", () => {
